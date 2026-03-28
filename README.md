@@ -19,7 +19,7 @@
 - Access: http://localhost:8080
 
 ### CI/CD Links
-- GitHub Actions: https://github.com/Bharat940/agrinova/actions
+- GitHub Actions: https://github.com/agrinova-in/CI-CD-Devops/actions
 - Jenkinsfile: ./Jenkinsfile
 
 ---
@@ -49,7 +49,7 @@
 
 ### Clone
 ```bash
-git clone https://github.com/Bharat940/agrinova.git
+git clone https://github.com/agrinova-in/CI-CD-Devops.git
 cd agrinova
 ```
 

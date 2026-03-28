@@ -52,7 +52,7 @@ jobs:
           docker build -t api ./apps/api
           docker build -t security ./apps/security
 
-  # Check the full system with the whole setup again for the deployment wrking
+  # Check the full system with the whole setup again for the deployment working with the docker.
   integration:
     runs-on: ubuntu-latest
     needs: test
