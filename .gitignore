@@ -1,0 +1,14 @@
+node_modules
+.env
+dist
+build
+coverage
+logs.txt
+*.log
+.DS_Store
+
+# Log files (runtime generated, not for git)
+apps/security/logs.json
+apps/security/alerts.json
+apps/security/logs.json.*.bak
+apps/security/alerts.json.*.bak

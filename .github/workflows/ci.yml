@@ -1,0 +1,82 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.x
+
+      # Install security
+      - name: Install Security
+        run: |
+          cd apps/security
+          npm install
+
+      # Start security
+      - name: Start Security
+        run: |
+          cd apps/security
+          node index.js &
+          sleep 5
+
+      # Install API
+      - name: Install API
+        run: |
+          cd apps/api
+          npm install
+
+      # Run tests
+      - name: Run Tests
+        run: |
+          cd apps/api
+          npm test
+
+      # Docker images
+      - name: Build Docker Images
+        run: |
+          docker build -t api ./apps/api
+          docker build -t security ./apps/security
+
+  # Check the full system with the whole setup again for the deployment wrking
+  integration:
+    runs-on: ubuntu-latest
+    needs: test
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Start full system
+        run: |
+          docker compose up -d
+          sleep 15
+
+      - name: Validate API health
+        run: curl --fail http://localhost:3000/health
+
+      - name: Validate Security health
+        run: curl --fail http://localhost:4000/health
+
+      - name: Validate status endpoint
+        run: curl --fail http://localhost:3000/status
+
+      - name: Validate metrics endpoint
+        run: curl --fail http://localhost:4000/metrics
+
+      - name: Tear down
+        run: docker compose down

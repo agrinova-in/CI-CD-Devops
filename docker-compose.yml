@@ -1,0 +1,20 @@
+services:
+  api:
+    build: ./apps/api
+    ports:
+      - "3000:3000"
+    depends_on:
+      security:
+        condition: service_healthy
+    environment:
+      - SECURITY_URL=http://security:4000
+
+  security:
+    build: ./apps/security
+    ports:
+      - "4000:4000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
